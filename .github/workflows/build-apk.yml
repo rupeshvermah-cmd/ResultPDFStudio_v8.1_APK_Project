@@ -12,11 +12,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip project if uploaded as ZIP
+      - name: Unzip any project ZIP in repo
         run: |
-          if [ -f "ResultPDFStudio_v8_APK_Project.zip" ]; then
-            unzip -o ResultPDFStudio_v8_APK_Project.zip
-          fi
+          for z in *.zip; do
+            if [ -f "$z" ]; then
+              echo "Unzipping: $z"
+              unzip -o "$z"
+            fi
+          done
+          ls -la
 
       - name: Bundle offline PDF & OCR libraries into APK assets
         run: |
